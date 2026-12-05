@@ -30,7 +30,7 @@ npm run dist:mac
 npm run dist:win
 ```
 
-Tagging `vX.Y.Z` runs the release workflow, which builds both platforms and publishes them to GitHub Releases. The apps are not notarised: on macOS use right click, Open the first time; on Windows choose More info, Run anyway.
+Tagging `vX.Y.Z` runs the release workflow, which builds both platforms and publishes them to GitHub Releases. The apps are not notarised: on macOS open System Settings, Privacy & Security and click Open Anyway the first time; on Windows choose More info, Run anyway.
 
 ## Optional AI file names
 
