@@ -1,0 +1,134 @@
+{
+  "name": "latent",
+  "productName": "Latent",
+  "version": "0.1.0",
+  "description": "A classic RAW photo developer and catalog for macOS and Windows.",
+  "main": "electron/main.js",
+  "type": "module",
+  "author": "Jerzy Sukiennik",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "vendor": "node tools/vendor.mjs",
+    "dist:mac": "electron-builder --mac",
+    "dist:win": "electron-builder --win",
+    "dist": "electron-builder --mac --win"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "electron-updater": "^6.8.11",
+    "exifreader": "^4.57.0"
+  },
+  "devDependencies": {
+    "@preact/signals": "^2.11.4",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
+    "htm": "^3.1.1",
+    "libheif-js": "^1.23.5",
+    "libraw-wasm": "^1.6.0",
+    "preact": "^11.2.0",
+    "utif2": "^4.1.0"
+  },
+  "allowScripts": {
+    "electron@45.6.1": true
+  },
+  "build": {
+    "appId": "fun.gzowo.latent",
+    "productName": "Latent",
+    "copyright": "Copyright \u00a9 2026 Jerzy Sukiennik",
+    "directories": {
+      "output": "Niepotrzebne/dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "app/**/*",
+      "electron/**/*",
+      "package.json",
+      "!**/*.map"
+    ],
+    "asar": true,
+    "artifactName": "${productName}-${os}-${arch}.${ext}",
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "category": "public.app-category.photography",
+      "icon": "build/icon.png",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "darkModeSupport": true,
+      "extendInfo": {
+        "NSHighResolutionCapable": true
+      }
+    },
+    "dmg": {
+      "title": "Latent",
+      "contents": [
+        {
+          "x": 140,
+          "y": 190
+        },
+        {
+          "x": 400,
+          "y": 190,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ],
+      "window": {
+        "width": 540,
+        "height": 380
+      }
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon-win.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "${productName}-Setup.${ext}",
+      "shortcutName": "Latent",
+      "installerLanguages": [
+        "pl_PL",
+        "en_US"
+      ],
+      "language": "1045"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "JerzySukiennik",
+        "repo": "latent",
+        "releaseType": "release"
+      }
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/JerzySukiennik/latent.git"
+  },
+  "homepage": "https://latent.gzowo.fun"
+}
