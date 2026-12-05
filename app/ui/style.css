@@ -57,6 +57,8 @@ body.mac.fullscreen .top{padding-left:16px}
 .splitbar .b{right:8px}.splitbar .a{left:8px}
 .toolbar{height:var(--tbh);flex:none;display:flex;align-items:center;gap:12px;padding:0 12px;border-top:1px solid var(--line);background:var(--toolbar);color:var(--dim);min-width:0;overflow:hidden}
 .toolbar .sp{flex:1}
+.toolbar>*{flex-shrink:0}
+.toolbar>.sp{flex-shrink:1;min-width:0}
 .toolbar .lab{white-space:nowrap}
 .toolbar input[type=range]{width:110px}
 .ib{min-width:26px;height:22px;padding:0 4px;display:inline-grid;place-items:center;border-radius:4px;color:var(--dim);transition:background .15s,color .15s;flex:none}
