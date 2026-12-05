@@ -122,7 +122,7 @@
         "provider": "github",
         "owner": "JerzySukiennik",
         "repo": "latent",
-        "releaseType": "release"
+        "releaseType": "draft"
       }
     ]
   },

@@ -6,8 +6,25 @@ on:
 permissions:
   contents: write
 jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --draft --title "Latent ${GITHUB_REF_NAME#v}" --notes "Download the installer for your system at https://latent.gzowo.fun
+
+          - Windows: Latent-Setup.exe
+          - Mac with Apple Silicon: Latent-mac-arm64.dmg
+          - Mac with Intel: Latent-mac-x64.dmg
+
+          The apps are not notarised. On macOS right click the app and choose Open the first time. On Windows choose More info, then Run anyway. Installed copies update themselves from this page."
   build:
+    needs: release
     strategy:
+      fail-fast: false
       matrix:
         os: [macos-latest, windows-latest]
     runs-on: ${{ matrix.os }}
@@ -18,7 +35,16 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Build and publish
+      - name: Build and upload
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npx electron-builder ${{ matrix.os == 'windows-latest' && '--win' || '--mac' }} --publish always
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release edit "$GITHUB_REF_NAME" --draft=false --latest
